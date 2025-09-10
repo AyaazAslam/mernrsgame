@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winners - 50 Rs Game</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="main-title">50 Rs Game</h1>
+            <p class="subtitle">Pakistan Official Website</p>
+            <div class="attract-text">
+                <span class="play-text">Play Small</span>
+                <span class="win-text">Win Big</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Winners Section -->
+    <section class="winners-section">
+        <div class="container">
+            <div class="winners-board">
+                <h2 class="winners-title">Winners of This Month</h2>
+                <div class="winners-content">
+                    <div class="month-section">
+                        <div class="month-header">
+                            <span class="month-name">SEP</span>
+                            <div class="separator-line"></div>
+                        </div>
+                        <div class="winners-list">
+                            <div class="winner-item pkr10-winner">
+                                <span class="ticket-type">PKR 10 Ticket</span>
+                                <span class="winner-name" id="sep-pkr10-winner">_____________</span>
+                            </div>
+                            <div class="winner-item pkr50-winner">
+                                <span class="ticket-type">PKR 50 Ticket</span>
+                                <span class="winner-name" id="sep-pkr50-winner">_____________</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="month-section">
+                        <div class="month-header">
+                            <span class="month-name">OCT</span>
+                            <div class="separator-line"></div>
+                        </div>
+                        <div class="winners-list">
+                            <div class="winner-item pkr10-winner">
+                                <span class="ticket-type">PKR 10 Ticket</span>
+                                <span class="winner-name" id="oct-pkr10-winner">_____________</span>
+                            </div>
+                            <div class="winner-item pkr50-winner">
+                                <span class="ticket-type">PKR 50 Ticket</span>
+                                <span class="winner-name" id="oct-pkr50-winner">_____________</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Note Section -->
+    <section class="note-section">
+        <div class="container">
+            <p class="note-text">Note: Winners Announce Every 30th of this month.</p>
+        </div>
+    </section>
+
+    <!-- Back to Home -->
+    <section class="back-section">
+        <div class="container">
+            <button class="btn-home" onclick="goToHome()">
+                <i class="fas fa-home"></i>
+                Back to Home
+            </button>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        function goToHome() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

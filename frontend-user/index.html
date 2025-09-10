@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 Rs Game - Pakistan Official Website</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <h1 class="main-title">50 Rs Game</h1>
+            <p class="subtitle">Pakistan Official Website</p>
+            <div class="attract-text">
+                <span class="play-text">Play Small</span>
+                <span class="win-text">Win Big</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Countdown Timer Section -->
+    <section class="countdown-section">
+        <div class="container">
+            <div class="countdown-timer" id="countdownTimer">
+                <div class="time-unit">
+                    <span class="time-value" id="days">00</span>
+                    <span class="time-label">Days</span>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-unit">
+                    <span class="time-value" id="hours">00</span>
+                    <span class="time-label">Hours</span>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-unit">
+                    <span class="time-value" id="minutes">00</span>
+                    <span class="time-label">Minutes</span>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-unit">
+                    <span class="time-value" id="seconds">00</span>
+                    <span class="time-label">Seconds</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ticket Boxes Section -->
+    <section class="tickets-section">
+        <div class="container">
+            <div class="tickets-grid">
+                <!-- PKR 10 Ticket Box -->
+                <div class="ticket-box pkr10-box">
+                    <div class="ticket-header">
+                        <h3>PKR 10</h3>
+                        <p class="ticket-subtitle">Ticket</p>
+                    </div>
+                    <div class="prize-image-container">
+                        <img id="pkr10-prize-image" src="assets/default-prize.png" alt="Prize Image" class="prize-image">
+                    </div>
+                    <div class="ticket-info">
+                        <p class="ticket-rule">One user can buy only three tickets</p>
+                        <div class="ticket-selection">
+                            <label for="pkr10-tickets">Select Tickets:</label>
+                            <select id="pkr10-tickets" class="ticket-selector">
+                                <option value="1">1 Ticket</option>
+                                <option value="2">2 Tickets</option>
+                                <option value="3">3 Tickets</option>
+                            </select>
+                        </div>
+                        <button class="buy-btn pkr10-btn" onclick="buyTickets('pkr10')">
+                            <i class="fas fa-shopping-cart"></i>
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PKR 50 Ticket Box -->
+                <div class="ticket-box pkr50-box">
+                    <div class="ticket-header">
+                        <h3>PKR 50</h3>
+                        <p class="ticket-subtitle">Ticket</p>
+                    </div>
+                    <div class="prize-image-container">
+                        <img id="pkr50-prize-image" src="assets/default-prize.png" alt="Prize Image" class="prize-image">
+                    </div>
+                    <div class="ticket-info">
+                        <p class="ticket-rule">One user can buy only three tickets</p>
+                        <div class="ticket-selection">
+                            <label for="pkr50-tickets">Select Tickets:</label>
+                            <select id="pkr50-tickets" class="ticket-selector">
+                                <option value="1">1 Ticket</option>
+                                <option value="2">2 Tickets</option>
+                                <option value="3">3 Tickets</option>
+                            </select>
+                        </div>
+                        <button class="buy-btn pkr50-btn" onclick="buyTickets('pkr50')">
+                            <i class="fas fa-shopping-cart"></i>
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Winners Board Section -->
+    <section class="winners-section">
+        <div class="container">
+            <div class="winners-board">
+                <h2 class="winners-title">Winners of This Month</h2>
+                <div class="winners-content">
+                    <div class="month-section">
+                        <div class="month-header">
+                            <span class="month-name">SEP</span>
+                            <div class="separator-line"></div>
+                        </div>
+                        <div class="winners-list">
+                            <div class="winner-item pkr10-winner">
+                                <span class="ticket-type">PKR 10 Ticket</span>
+                                <span class="winner-name" id="sep-pkr10-winner">_____________</span>
+                            </div>
+                            <div class="winner-item pkr50-winner">
+                                <span class="ticket-type">PKR 50 Ticket</span>
+                                <span class="winner-name" id="sep-pkr50-winner">_____________</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="month-section">
+                        <div class="month-header">
+                            <span class="month-name">OCT</span>
+                            <div class="separator-line"></div>
+                        </div>
+                        <div class="winners-list">
+                            <div class="winner-item pkr10-winner">
+                                <span class="ticket-type">PKR 10 Ticket</span>
+                                <span class="winner-name" id="oct-pkr10-winner">_____________</span>
+                            </div>
+                            <div class="winner-item pkr50-winner">
+                                <span class="ticket-type">PKR 50 Ticket</span>
+                                <span class="winner-name" id="oct-pkr50-winner">_____________</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Note Section -->
+    <section class="note-section">
+        <div class="container">
+            <p class="note-text">Note: Winners Announce Every 30th The Month.</p>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="social-section">
+        <div class="container">
+            <a href="#" class="instagram-link" id="instagramLink">
+                <i class="fab fa-instagram"></i>
+                <span>Follow us on Instagram</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>

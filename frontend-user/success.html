@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success - 50 Rs Game</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/success.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+        <div class="confetti-container" id="confettiContainer"></div>
+    </div>
+
+    <!-- Success Container -->
+    <div class="success-container">
+        <!-- Success Icon -->
+        <div class="success-icon">
+            <div class="icon-circle">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="icon-rings">
+                <div class="ring ring-1"></div>
+                <div class="ring ring-2"></div>
+                <div class="ring ring-3"></div>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message">
+            <h1 class="success-title">Congratulations!</h1>
+            <h2 class="success-subtitle">You have successfully entered in our lucky draw</h2>
+            <p class="success-description">
+                Your entry has been recorded and you are now part of our exciting lottery draw. 
+                Good luck!
+            </p>
+        </div>
+
+        <!-- Entry Details -->
+        <div class="entry-details">
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <div class="detail-content">
+                    <h3>Entry Details</h3>
+                    <p id="entryDetails">Loading...</p>
+                </div>
+            </div>
+            
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="detail-content">
+                    <h3>Draw Date</h3>
+                    <p id="drawDate">Every 30th of the month</p>
+                </div>
+            </div>
+            
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="detail-content">
+                    <h3>Prize Pool</h3>
+                    <p>Amazing prizes await the winners!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn-primary" onclick="goToHome()">
+                <i class="fas fa-home"></i>
+                Back to Home
+            </button>
+            <button class="btn-secondary" onclick="viewWinners()">
+                <i class="fas fa-trophy"></i>
+                View Winners
+            </button>
+        </div>
+
+        <!-- Social Share -->
+        <div class="social-share">
+            <p>Share your excitement!</p>
+            <div class="share-buttons">
+                <button class="share-btn facebook" onclick="shareOnFacebook()">
+                    <i class="fab fa-facebook-f"></i>
+                </button>
+                <button class="share-btn twitter" onclick="shareOnTwitter()">
+                    <i class="fab fa-twitter"></i>
+                </button>
+                <button class="share-btn whatsapp" onclick="shareOnWhatsApp()">
+                    <i class="fab fa-whatsapp"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/success.js"></script>
+</body>
+</html>

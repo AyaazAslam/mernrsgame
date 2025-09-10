@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Control - Admin Panel</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+    </div>
+
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 class="admin-title">
+                        <i class="fas fa-clock"></i>
+                        Countdown Control
+                    </h1>
+                    <p class="admin-subtitle">Manage lottery countdown timer</p>
+                </div>
+                <div class="header-right">
+                    <div class="admin-user">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="adminUsername">Admin</span>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Navigation -->
+    <nav class="admin-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings.html" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="countdown.html" class="nav-link">
+                        <i class="fas fa-clock"></i>
+                        Countdown
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="winners.html" class="nav-link">
+                        <i class="fas fa-trophy"></i>
+                        Winners
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="submissions.html" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        Submissions
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <div class="container">
+            <!-- Current Countdown Display -->
+            <div class="countdown-display-card">
+                <h2>Current Countdown Status</h2>
+                <div class="countdown-preview">
+                    <div class="countdown-timer" id="countdownPreview">
+                        <div class="time-unit">
+                            <span class="time-value" id="previewDays">00</span>
+                            <span class="time-label">Days</span>
+                        </div>
+                        <div class="time-separator">:</div>
+                        <div class="time-unit">
+                            <span class="time-value" id="previewHours">00</span>
+                            <span class="time-label">Hours</span>
+                        </div>
+                        <div class="time-separator">:</div>
+                        <div class="time-unit">
+                            <span class="time-value" id="previewMinutes">00</span>
+                            <span class="time-label">Minutes</span>
+                        </div>
+                        <div class="time-separator">:</div>
+                        <div class="time-unit">
+                            <span class="time-value" id="previewSeconds">00</span>
+                            <span class="time-label">Seconds</span>
+                        </div>
+                    </div>
+                    <div class="countdown-status" id="countdownStatus">
+                        <span class="status-indicator active"></span>
+                        <span class="status-text">Active</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Countdown Controls -->
+            <div class="countdown-controls">
+                <div class="control-section">
+                    <h3>Set New Countdown</h3>
+                    <form id="countdownForm" onsubmit="updateCountdown(event)">
+                        <div class="form-group">
+                            <label for="countdownDate">End Date & Time</label>
+                            <input type="datetime-local" id="countdownDate" name="endTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="countdownDescription">Description (Optional)</label>
+                            <input type="text" id="countdownDescription" name="description" placeholder="e.g., Next lottery draw">
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-clock"></i>
+                            Update Countdown
+                        </button>
+                    </form>
+                </div>
+
+                <div class="control-section">
+                    <h3>Quick Actions</h3>
+                    <div class="quick-actions">
+                        <button class="btn-secondary" onclick="setCountdown(1, 'day')">
+                            <i class="fas fa-plus"></i>
+                            Add 1 Day
+                        </button>
+                        <button class="btn-secondary" onclick="setCountdown(7, 'days')">
+                            <i class="fas fa-plus"></i>
+                            Add 7 Days
+                        </button>
+                        <button class="btn-secondary" onclick="setCountdown(30, 'days')">
+                            <i class="fas fa-plus"></i>
+                            Add 30 Days
+                        </button>
+                        <button class="btn-danger" onclick="stopCountdown()">
+                            <i class="fas fa-stop"></i>
+                            Stop Countdown
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Countdown History</h3>
+                    <div class="countdown-history" id="countdownHistory">
+                        <div class="history-item">
+                            <div class="history-date">2024-01-15 18:00:00</div>
+                            <div class="history-action">Countdown set to 30 days</div>
+                            <div class="history-user">admin</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Countdown updated successfully!</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/demo-data.js"></script>
+    <script src="js/countdown.js"></script>
+</body>
+</html>

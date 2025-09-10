@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice - 50 Rs Game</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/invoice.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+    </div>
+
+    <!-- Invoice Container -->
+    <div class="invoice-container">
+        <!-- Invoice Header -->
+        <div class="invoice-header">
+            <h1 class="invoice-title">INVOICE</h1>
+            <div class="invoice-details">
+                <div class="invoice-number">
+                    <span>Invoice #</span>
+                    <span id="invoiceNumber">INV-001</span>
+                </div>
+                <div class="invoice-date">
+                    <span>Date:</span>
+                    <span id="invoiceDate"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Invoice Content -->
+        <div class="invoice-content">
+            <!-- Bank Details Section -->
+            <div class="bank-details-section">
+                <h2 class="section-title">
+                    <i class="fas fa-university"></i>
+                    Payment Details
+                </h2>
+                <div class="bank-info">
+                    <div class="bank-detail-item">
+                        <label>Bank Name:</label>
+                        <div class="bank-value" id="bankName">HBL Bank</div>
+                    </div>
+                    <div class="bank-detail-item">
+                        <label>Account Title:</label>
+                        <div class="bank-value" id="accountTitle">50 Rs Game Official</div>
+                    </div>
+                    <div class="bank-detail-item">
+                        <label>Account Number:</label>
+                        <div class="bank-value copyable" id="accountNumber" onclick="copyAccountNumber()">
+                            <span>1234567890123456</span>
+                            <i class="fas fa-copy"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="payment-note">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Please transfer the exact amount and upload the transaction proof below</span>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h2 class="section-title">
+                    <i class="fas fa-shopping-cart"></i>
+                    Order Summary
+                </h2>
+                <div class="order-details">
+                    <div class="order-item">
+                        <span class="item-name" id="ticketType">PKR 10 Ticket</span>
+                        <span class="item-quantity" id="ticketQuantity">x 1</span>
+                        <span class="item-price" id="ticketPrice">PKR 10</span>
+                    </div>
+                    <div class="order-total">
+                        <span class="total-label">Total Amount:</span>
+                        <span class="total-amount" id="totalAmount">PKR 10</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Details Form -->
+            <form class="user-form" id="userForm" onsubmit="submitForm(event)">
+                <h2 class="section-title">
+                    <i class="fas fa-user"></i>
+                    Your Details
+                </h2>
+                
+                <div class="form-group">
+                    <label for="userName">Full Name *</label>
+                    <input type="text" id="userName" name="userName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="userEmail">Email Address *</label>
+                    <input type="email" id="userEmail" name="userEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="userPhone">Phone Number *</label>
+                    <input type="tel" id="userPhone" name="userPhone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionImage">Transaction Proof *</label>
+                    <div class="file-upload-container">
+                        <input type="file" id="transactionImage" name="transactionImage" accept=".png,.jpg,.jpeg,.pdf" required>
+                        <div class="file-upload-display">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span class="file-text">Click to upload transaction proof</span>
+                            <span class="file-info">PNG, JPG, JPEG, PDF (Max 5MB)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-back" onclick="goBack()">
+                        <i class="fas fa-arrow-left"></i>
+                        Back
+                    </button>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-check"></i>
+                        Submit Entry
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Account number copied to clipboard!</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/buy.js"></script>
+</body>
+</html>

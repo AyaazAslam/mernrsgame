@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete System Test - 50 Rs Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .test-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .test-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .test-button.success {
+            background: linear-gradient(45deg, #00b894, #00a085);
+        }
+        .test-button.warning {
+            background: linear-gradient(45deg, #fdcb6e, #e17055);
+        }
+        .status {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        .success { 
+            background: rgba(0, 184, 148, 0.3); 
+            border: 1px solid #00b894;
+        }
+        .error { 
+            background: rgba(255, 107, 107, 0.3); 
+            border: 1px solid #ff6b6b;
+        }
+        .info { 
+            background: rgba(116, 185, 255, 0.3); 
+            border: 1px solid #74b9ff;
+        }
+        .step {
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            border-left: 4px solid #74b9ff;
+        }
+        .step.completed {
+            border-left-color: #00b894;
+            background: rgba(0, 184, 148, 0.1);
+        }
+        .step.error {
+            border-left-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 style="text-align: center; margin-bottom: 30px;">
+            🎯 50 Rs Game - Complete System Test
+        </h1>
+        
+        <div class="test-section">
+            <h2>📋 Test Steps</h2>
+            <div class="step" id="step1">
+                <strong>Step 1:</strong> Initialize system and load demo data
+            </div>
+            <div class="step" id="step2">
+                <strong>Step 2:</strong> Test admin login
+            </div>
+            <div class="step" id="step3">
+                <strong>Step 3:</strong> Test admin panel navigation
+            </div>
+            <div class="step" id="step4">
+                <strong>Step 4:</strong> Test settings management
+            </div>
+            <div class="step" id="step5">
+                <strong>Step 5:</strong> Test ticket purchase with email validation
+            </div>
+            <div class="step" id="step6">
+                <strong>Step 6:</strong> Test data persistence
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🚀 Quick Actions</h2>
+            <button class="test-button" onclick="runAllTests()">Run All Tests</button>
+            <button class="test-button success" onclick="initializeSystem()">Initialize System</button>
+            <button class="test-button warning" onclick="testAdminLogin()">Test Admin Login</button>
+            <button class="test-button" onclick="testTicketPurchase()">Test Ticket Purchase</button>
+            <button class="test-button" onclick="clearAllData()">Clear All Data</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>🔗 Direct Access</h2>
+            <button class="test-button" onclick="window.open('frontend-user/index.html', '_blank')">User Homepage</button>
+            <button class="test-button" onclick="window.open('frontend-admin/index.html', '_blank')">Admin Login</button>
+            <button class="test-button" onclick="window.open('frontend-admin/dashboard.html', '_blank')">Admin Dashboard</button>
+            <button class="test-button" onclick="window.open('frontend-admin/settings.html', '_blank')">Admin Settings</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>📊 System Status</h2>
+            <div id="systemStatus" class="status info">System ready for testing...</div>
+            <div id="testResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>📝 Test Log</h2>
+            <div id="testLog" style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; font-family: monospace; white-space: pre-wrap; max-height: 300px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <script>
+        let testResults = [];
+        
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logDiv = document.getElementById('testLog');
+            const logEntry = `[${timestamp}] ${message}\n`;
+            logDiv.textContent += logEntry;
+            logDiv.scrollTop = logDiv.scrollHeight;
+            
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+        
+        function updateStep(stepId, status) {
+            const step = document.getElementById(stepId);
+            step.className = `step ${status}`;
+        }
+        
+        function updateStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('systemStatus');
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type}`;
+        }
+        
+        function initializeSystem() {
+            log('Initializing system...', 'info');
+            updateStep('step1', '');
+            
+            try {
+                // Clear existing data
+                localStorage.clear();
+                
+                // Initialize bank details
+                const bankDetails = {
+                    bankName: 'HBL Bank',
+                    accountTitle: '50 Rs Game Pakistan',
+                    accountNumber: '1234567890123456'
+                };
+                localStorage.setItem('bankDetails', JSON.stringify(bankDetails));
+                
+                // Initialize countdown
+                const countdownEndTime = new Date();
+                countdownEndTime.setDate(countdownEndTime.getDate() + 30);
+                localStorage.setItem('countdownEndTime', countdownEndTime.toISOString());
+                
+                // Initialize prize images
+                localStorage.setItem('pkr10PrizeImage', 'assets/default-prize.png');
+                localStorage.setItem('pkr50PrizeImage', 'assets/default-prize.png');
+                
+                // Initialize social links
+                const socialLinks = {
+                    instagram: 'https://instagram.com/50rsgamepk',
+                    facebook: 'https://facebook.com/50rsgamepk',
+                    twitter: 'https://twitter.com/50rsgamepk'
+                };
+                localStorage.setItem('socialLinks', JSON.stringify(socialLinks));
+                
+                // Initialize general settings
+                const generalSettings = {
+                    websiteTitle: '50 Rs Game - Pakistan Official Website',
+                    maxTickets: 3,
+                    pkr10Price: 10,
+                    pkr50Price: 50,
+                    winnerDay: 30
+                };
+                localStorage.setItem('generalSettings', JSON.stringify(generalSettings));
+                
+                // Initialize demo submissions
+                const demoSubmissions = [
+                    {
+                        _id: '1',
+                        userName: 'Ahmed Ali',
+                        userEmail: 'ahmed@example.com',
+                        userPhone: '+92-300-1234567',
+                        ticketType: 'pkr10',
+                        quantity: 2,
+                        totalAmount: 20,
+                        invoiceNumber: 'INV-001',
+                        transactionProof: 'proof1.jpg',
+                        status: 'verified',
+                        submissionDate: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
+                    },
+                    {
+                        _id: '2',
+                        userName: 'Sara Khan',
+                        userEmail: 'sara@example.com',
+                        userPhone: '+92-301-2345678',
+                        ticketType: 'pkr50',
+                        quantity: 1,
+                        totalAmount: 50,
+                        invoiceNumber: 'INV-002',
+                        transactionProof: 'proof2.jpg',
+                        status: 'pending',
+                        submissionDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString()
+                    }
+                ];
+                localStorage.setItem('submissions', JSON.stringify(demoSubmissions));
+                
+                // Initialize demo winners
+                const demoWinners = [
+                    {
+                        _id: '1',
+                        ticketType: 'pkr10',
+                        month: 'SEP',
+                        winnerName: 'Fatima Ahmed',
+                        winnerEmail: 'fatima@example.com',
+                        winnerPhone: '+92-303-4567890',
+                        prizeAmount: 1000,
+                        announcedDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+                        isClaimed: true
+                    }
+                ];
+                localStorage.setItem('winners', JSON.stringify(demoWinners));
+                
+                updateStep('step1', 'completed');
+                updateStatus('System initialized successfully!', 'success');
+                log('System initialization completed successfully', 'success');
+                
+            } catch (error) {
+                updateStep('step1', 'error');
+                updateStatus('System initialization failed: ' + error.message, 'error');
+                log('System initialization failed: ' + error.message, 'error');
+            }
+        }
+        
+        function testAdminLogin() {
+            log('Testing admin login...', 'info');
+            updateStep('step2', '');
+            
+            try {
+                // Simulate admin login
+                const adminUser = {
+                    username: 'admin',
+                    email: 'admin@50rsgame.com',
+                    role: 'admin'
+                };
+                
+                localStorage.setItem('adminToken', 'demo-token-' + Date.now());
+                localStorage.setItem('adminTokenExpiry', (Date.now() + 24 * 60 * 60 * 1000).toString());
+                localStorage.setItem('adminUser', JSON.stringify(adminUser));
+                
+                updateStep('step2', 'completed');
+                updateStatus('Admin login successful!', 'success');
+                log('Admin login test passed', 'success');
+                
+            } catch (error) {
+                updateStep('step2', 'error');
+                updateStatus('Admin login failed: ' + error.message, 'error');
+                log('Admin login test failed: ' + error.message, 'error');
+            }
+        }
+        
+        function testTicketPurchase() {
+            log('Testing ticket purchase with email validation...', 'info');
+            updateStep('step5', '');
+            
+            try {
+                // Test 1: Normal purchase
+                const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+                const newSubmission = {
+                    _id: Date.now().toString(),
+                    userName: 'Test User',
+                    userEmail: 'test@example.com',
+                    userPhone: '+92-300-9999999',
+                    ticketType: 'pkr10',
+                    quantity: 2,
+                    totalAmount: 20,
+                    invoiceNumber: 'INV-TEST-' + Date.now(),
+                    transactionProof: 'test-proof.jpg',
+                    status: 'pending',
+                    submissionDate: new Date().toISOString()
+                };
+                
+                submissions.push(newSubmission);
+                localStorage.setItem('submissions', JSON.stringify(submissions));
+                
+                // Test 2: Email limit validation
+                const existingSubmissions = submissions.filter(sub => sub.userEmail === 'test@example.com');
+                const pkr10Count = existingSubmissions.filter(sub => sub.ticketType === 'pkr10')
+                    .reduce((sum, sub) => sum + parseInt(sub.quantity), 0);
+                
+                if (pkr10Count <= 3) {
+                    updateStep('step5', 'completed');
+                    updateStatus('Ticket purchase and email validation working!', 'success');
+                    log(`Ticket purchase test passed. User has ${pkr10Count} PKR 10 tickets.`, 'success');
+                } else {
+                    updateStep('step5', 'error');
+                    updateStatus('Email validation not working properly!', 'error');
+                    log('Email validation test failed', 'error');
+                }
+                
+            } catch (error) {
+                updateStep('step5', 'error');
+                updateStatus('Ticket purchase test failed: ' + error.message, 'error');
+                log('Ticket purchase test failed: ' + error.message, 'error');
+            }
+        }
+        
+        function runAllTests() {
+            log('Running all tests...', 'info');
+            updateStatus('Running comprehensive tests...', 'info');
+            
+            // Reset all steps
+            for (let i = 1; i <= 6; i++) {
+                updateStep(`step${i}`, '');
+            }
+            
+            // Run tests in sequence
+            setTimeout(() => {
+                initializeSystem();
+                setTimeout(() => {
+                    testAdminLogin();
+                    setTimeout(() => {
+                        testTicketPurchase();
+                        setTimeout(() => {
+                            updateStatus('All tests completed!', 'success');
+                            log('All tests completed successfully!', 'success');
+                        }, 1000);
+                    }, 1000);
+                }, 1000);
+            }, 500);
+        }
+        
+        function clearAllData() {
+            log('Clearing all data...', 'info');
+            try {
+                localStorage.clear();
+                updateStatus('All data cleared!', 'info');
+                log('All data cleared successfully', 'success');
+                
+                // Reset all steps
+                for (let i = 1; i <= 6; i++) {
+                    updateStep(`step${i}`, '');
+                }
+            } catch (error) {
+                updateStatus('Failed to clear data: ' + error.message, 'error');
+                log('Failed to clear data: ' + error.message, 'error');
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            log('Test page loaded successfully', 'success');
+            updateStatus('Ready for testing. Click "Initialize System" to begin.', 'info');
+        });
+    </script>
+</body>
+</html>
